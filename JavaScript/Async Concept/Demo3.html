@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        <script>
+            console.log("Start");
+            // promise - future task
+            let p = new Promise((resolve) => {
+                setTimeout(() => {
+                    resolve("Data Loading...");
+                }, 10000);
+            });
+
+            async function getData(){
+                let result = await p;
+                console.log(result);
+            }
+
+            getData();
+            console.log("End");
+        </script>
+    </body>
+</html>

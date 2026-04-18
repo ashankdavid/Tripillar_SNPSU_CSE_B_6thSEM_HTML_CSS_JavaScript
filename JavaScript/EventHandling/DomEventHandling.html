@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>DOM Event Handling</title>
+    </head>
+    <body>
+        <button id="btn">Click Me!</button>
+        <script>
+            let button = document.getElementById("btn");
+            // button.onclick = function(){
+            //     alert("Button Clicked using JavaScript!");
+            // }
+            button.onmouseover = function(){
+                button.style.backgroundColor = "Red";
+            }
+
+            button.onmouseover = function(){
+                button.style.backgroundColor = "Yellow";
+            }
+        </script>
+    </body>
+</html>
