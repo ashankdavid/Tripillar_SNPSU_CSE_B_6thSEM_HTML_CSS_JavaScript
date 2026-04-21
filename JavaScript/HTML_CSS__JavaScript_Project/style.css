@@ -81,3 +81,28 @@ td, th{
     padding: 10px;
     text-align: center;
 }
+
+/* Dark mode CSS*/
+
+.dark-mode{
+    background: black;
+    color: white;
+}
+
+.dark-mode header{
+    background: grey;
+}
+
+.dark-mode nav{
+    background: rgb(68, 68, 68);
+}
+
+.dark-mode table{
+    background: grey;
+    color: white;
+}
+
+.dark-mode .form-box {
+    background: gray;
+    color: white;
+}

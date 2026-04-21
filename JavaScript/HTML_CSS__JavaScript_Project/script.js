@@ -27,17 +27,28 @@ function addTasks(){
     let row = table.insertRow();
     let cell1 = row.insertCell(0);
     let cell2 = row.insertCell(1);
+    let cell3 = row.insertCell(2);
 
     cell1.innerHTML = task;
     cell2.innerHTML = "Pending"
 
-    row.onclick = function(){
-        cell2.innerHTML = "Completed";
-        row.style.background = "lightgreen";
-    }
+    cell3.innerHTML = `
+    <button onclick="CompleteTask(this)">✅</button>
+    <button onclick="DeleteTask(this)">❌</button>
+    `;
 
     document.getElementById("taskInput").value = "";
-    document.getElementById("taskInput").value = "";
+}
+
+function CompleteTask(button){
+    let row = button.parentElement.parentElement; // get  row
+    row.cells[1].innerHTML="Completed";
+    row.style.background = "lightgreen";
+}
+
+function DeleteTask(button){
+    let row = button.parentElement.parentElement;
+    row.remove();
 }
 
 function saveUser(event){
@@ -55,6 +66,7 @@ function saveUser(event){
 
     // create the object 
     let user = {name : name, email: email, phone : phone };
+    //Array JS
     let users = JSON.parse(localStorage.getItem("users")) || []
     // add new user
     users.push(user);
@@ -82,4 +94,21 @@ function loadUsers(){
 
 if(window.location.pathname.includes("admin.html")){
     window.onload = loadUsers;
+}
+
+function toggleDarkMode(){
+    document.body.classList.toggle("dark-mode");
+
+    if(document.body.classList.contains("dark-mode")){
+        localStorage.setItem("theme", "dark");
+    }else{
+        localStorage.setItem("theme", "light");
+    }
+}
+
+window.onload = function(){
+    let theme = localStorage.getItem("theme");
+    if(theme == "dark"){
+        document.body.classList.toggle("dark-mode");
+    }
 }
